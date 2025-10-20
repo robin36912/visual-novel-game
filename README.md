@@ -1,95 +1,149 @@
-# visual-novel-template
+# Liquetax Client Portal — Demo + Backend Scaffold
 
-A minimal, client-side visual novel template you can clone and run anywhere. Write branching stories, add backgrounds and character portraits, and ship a playable prototype fast.
-
----
-
-## Features
-
-- Title and game flow
-  - Title screen with Continue (auto-enabled if a save exists) and Start New Game
-  - Persistent saving/loading via localStorage (scene, line index, flags, seen scenes)
-- Dialogue system
-  - Typewriter text with skip-to-full on click
-  - Advance on click or Space/Enter
-  - Speaker name injected into the dialogue box
-- Scenes and assets
-  - Scene model defined in code (Scenes object) with bg, portrait, music, and lines
-  - Wipe-left scene transitions
-  - Portrait appears after the wipe (nice polish)
-- Choices and state
-  - Choices overlay with options
-  - Flags via set: { … } and branching using next: "sceneId"
-  - Lines can compute text from state (functions allowed in text)
-- Audio
-  - Optional looping BGM per scene
-  - Mute toggle (state persisted)
-- Dev console (super helpful!)
-  - Jump to scenes, skip to end, inspect current engine state
-- Structure
-  - Fully client-side, easy to deploy as a static site
+A modern, client-first demo that combines:
+- A minimal Visual Novel engine (interactive demo)
+- Liquetax tools: Pricing Wizard, GST comparator, Referral, Chatbot
+- Client Portal (demo) with deadlines, invoices, uploads
+- FastAPI backend scaffold (JWT, Leads, Invoices + Razorpay sandbox)
+- Nightly exports, optional Google Sheets webhook, optional backups
+- CI workflow and Docker Compose for local orchestration
 
 ---
 
-## Project structure
+## Frontend Features
+
+- Top nav with avatar menu and language stub (English | हिंदी)
+- Hero banner with animated blue–green wave
+- Pricing Wizard with WhatsApp share and PDF download (gated by lead capture)
+- GST Scheme Comparator (copy/share)
+- Referral link generator + WhatsApp share and detection
+- Chatbot widget (FAQ + WhatsApp escalation)
+- Client Portal demo (OTP 123456): deadlines, invoices, uploads, ICS export
+
+VN engine demo (for interactive showcase):
+- Title screen with Continue / Start New Game
+- Typewriter dialogue, skip-to-full, keyboard advance
+- Wipe-left transitions, portrait polish
+- Choices with state flags
+- Dev console (jump/inspect/skip)
+
+---
+
+## Backend (FastAPI) Features
+
+- JWT Auth: register, login, refresh, logout
+- Leads API persisted to PostgreSQL
+- Invoices + Razorpay sandbox:
+  - Create invoice, init payment (order_id), webhook verification
+  - Marks invoice paid, assigns receipt number, logs events
+- Nightly exports:
+  - CSV to server/exports
+  - Optional Google Sheets webhook (retry/backoff)
+- Optional nightly DB backups (pg_dump) when BACKUP_ENABLED=1
+- Sentry integration (optional), correlation IDs, CORS
+
+---
+
+## Repository Structure
 
 ```
 .
-├── assets/
-│   ├── images/
-│   │   ├── bg/        # Backgrounds
-│   │   └── char/      # Character portraits
-│   └── music/         # Background music
-├── scripts/
-│   └── script.js      # VN engine + demo content (Scenes)
-├── styles/
-│   └── style.css
-├── index.html         # Open this to play
+├── assets/                # images/music etc. for the demo
+├── scripts/               # frontend JS (calculators, chatbot, portal, leads gate)
+├── styles/                # global CSS theme + utilities
+├── server/                # FastAPI backend
+│   ├── app/
+│   │   ├── api/v1/        # routes: auth, leads, invoices
+│   │   ├── core/          # settings
+│   │   ├── models.py      # SQLAlchemy models (tenants, users, leads, invoices, payment_logs)
+│   │   ├── db.py, deps.py # DB setup + dependency
+│   │   ├── security.py    # JWT + password hashing
+│   │   ├── exporters.py   # CSV + Sheets webhook export
+│   │   ├── scheduler.py   # nightly jobs (exports/backups)
+│   │   └── backups.py     # pg_dump wrapper
+│   ├── alembic/           # migrations (initial + invoices)
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── README.md          # API quickstart
+├── index.html             # main page
+├── portal.html            # client portal demo
+├── docker-compose.yml     # local stack (db, api, web)
+├── .github/workflows/api-ci.yml  # CI pipeline for API
+├── ARCHITECTURE.md        # system overview + diagrams
+├── API_CONTRACT.md        # REST contract outline
+├── DESIGN_TOKENS.md       # UI tokens + component checklist
+├── DEPLOYMENT.md          # deployment guide
 └── README.md
 ```
 
 ---
 
-## Getting started
+## Quick Start
 
-- Quick start (no tooling)
-  - Download or clone this repo
-  - Open index.html in a modern browser
+Option A — Docker Compose (recommended):
+```
+docker compose up --build
+```
+- Web (static): http://localhost:8080
+- API: http://localhost:8000 (Swagger at /docs)
+- Postgres: localhost:5432 (liquetax / postgres / postgres)
 
-- Local server (recommended for assets/debug)
-  - Python: python3 -m http.server 8000
-  - Node: npx http-server . -p 8000
-  - VS Code: use the “Live Server” extension
-
-Then visit http://localhost:8000 (or the port you chose).
-
----
-
-## Add your story
-
-- Edit scripts/script.js and modify the Scenes object:
-  - Define scene ids, bg, portrait, music, and lines
-  - Add choices with:
-    - type: "choice"
-    - prompt: "..."
-    - options: [{ text, set: { flag: true }, next: "sceneId" }]
-  - Lines can be functions to compute text from state:
-    - text: (state) => state.flags.tookPark ? "..." : "..."
-
-- Place assets
-  - Backgrounds: assets/images/bg/
-  - Portraits: assets/images/char/
-  - Music: assets/music/
-
-- Saving and settings
-  - Game saves are stored under localStorage (key vn_save_v1)
-  - Mute state is persisted (key vn_settings_v1)
-
-- Dev console
-  - Toggle via the button in the UI to jump scenes, skip to end, and inspect state
+Option B — Manual:
+1) Start Postgres
+2) Install API deps:
+```
+pip install -r server/requirements.txt
+```
+3) Run migrations:
+```
+cd server && alembic upgrade head && cd ..
+```
+4) Start API:
+```
+uvicorn app.main:app --reload --port 8000 --app-dir server
+```
+5) Serve frontend:
+```
+python -m http.server 8080
+```
+Open http://localhost:8080
 
 ---
 
-## Roadmap and project planning
+## Configure
 
-For feature ideas and a planning starter, see INTRO.md. It contains a “Project kickoff” checklist and a roadmap of high-impact improvements.
+Environment variables (see `server/.env.example`):
+- DATABASE_URL
+- CORS_ALLOW_ORIGINS
+- JWT_SECRET, ACCESS_TOKEN_MINUTES, REFRESH_TOKEN_DAYS
+- EXPORT_DIR
+- SHEETS_WEBHOOK (optional)
+- RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET
+- SENTRY_DSN (optional)
+- BACKUP_ENABLED=1 (optional; requires pg_dump)
+
+Frontend lead capture posts to:
+- window.LEADS_WEBHOOK (default: http://localhost:8000/api/v1/leads)
+
+---
+
+## CI
+
+- GitHub Actions: `.github/workflows/api-ci.yml`
+  - Spins up Postgres, installs deps, applies Alembic, runs API smoke checks
+
+---
+
+## Notes
+
+- Portal login uses demo OTP 123456 and localStorage persistence.
+- Razorpay integration is sandbox-ready; configure keys to test full payment loop.
+- Nightly jobs run at 02:00 UTC (exports) and 03:00 UTC (optional backups).
+
+---
+
+## Original VN Template Notes
+
+If you only want the VN engine, open `index.html` and edit `scripts/script.js` Scenes object. The engine is self-contained and works offline.
+
+For feature brainstorming and planning, see INTRO.md. Architecture/API docs are in ARCHITECTURE.md and API_CONTRACT.md.
