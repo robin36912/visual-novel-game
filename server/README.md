@@ -1,6 +1,6 @@
 # Liquetax FastAPI Server (Scaffold)
 
-Minimal FastAPI scaffold to support `/api/v1/leads` and health checks. Replace the in-memory store with PostgreSQL in Phase 2.
+FastAPI scaffold with PostgreSQL via SQLAlchemy and Alembic, correlation IDs, and CORS. Implements `/api/v1/leads` (DB-backed) and health checks.
 
 ## Quick start (local)
 
@@ -9,19 +9,33 @@ Minimal FastAPI scaffold to support `/api/v1/leads` and health checks. Replace t
 pip install -r server/requirements.txt
 ```
 
-2) Run the API
+2) Set environment (optional)
+- Copy `.env.example` and set `DATABASE_URL` if not using defaults:
+```
+export DATABASE_URL="postgresql+psycopg://postgres:postgres@localhost:5432/liquetax"
+export CORS_ALLOW_ORIGINS="http://localhost:3000,http://localhost:8000"
+```
+
+3) Create DB schema (Alembic)
+```
+cd server
+alembic upgrade head
+cd ..
+```
+
+4) Run the API
 ```
 uvicorn app.main:app --reload --port 8000 --app-dir server
 ```
 
-3) Open docs
+5) Open docs
 - Swagger UI: http://localhost:8000/docs
 - Health: http://localhost:8000/health
 - API Health: http://localhost:8000/api/v1/health
 
 ## Endpoints (v1)
 
-- POST `/api/v1/leads` — create a lead (in-memory for now)
+- POST `/api/v1/leads` — create a lead (persisted)
 - GET `/api/v1/leads` — list leads
 - GET `/health` — service health
 - GET `/api/v1/health` — API health
@@ -30,11 +44,11 @@ uvicorn app.main:app --reload --port 8000 --app-dir server
 
 ```
 docker build -t liquetax-api ./server
-docker run -p 8000:8000 liquetax-api
+docker run -e DATABASE_URL="postgresql+psycopg://postgres:postgres@host.docker.internal:5432/liquetax" -p 8000:8000 liquetax-api
 ```
 
 ## Notes
 
 - CORS is permissive for development. Tighten in production via environment.
-- Correlation IDs (x-correlation-id) are added to responses for observability.
-- Replace the in-memory `LEADS` with a repository backed by PostgreSQL (SQLAlchemy + Alembic) in the next phase.
+- Correlation IDs (`x-correlation-id`) are added to responses for observability.
+- Alembic migrations are located in `server/alembic`. Initial migration creates `tenants`, `users`, and `leads`.
