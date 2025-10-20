@@ -271,6 +271,10 @@
   <script src="scripts/gst_calculator.js"></script>
   <script src="scripts/referral.js"></script>
   <script src="scripts/chatbot.js"></script>
+  <script>
+    // Point lead submissions to local FastAPI scaffold by default (override in production)
+    window.LEADS_WEBHOOK = window.LEADS_WEBHOOK || "http://localhost:8000/api/v1/leads";
+  </script>
   <script src="scripts/leads.js"></script>
 </body>
 </html>
