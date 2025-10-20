@@ -1,6 +1,5 @@
 import logging
 import time
-import uuid
 from typing import Callable
 
 from fastapi import FastAPI, Request, Response
@@ -9,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .core.config import Settings, get_settings
 from .middleware import add_correlation_id
 from .api.v1.routes import api_router
+from .scheduler import scheduler_service
 
 settings: Settings = get_settings()
 
@@ -42,9 +42,17 @@ async def add_timing(request: Request, call_next: Callable):
         request.url.path,
         response.status_code,
         duration_ms,
-        request.state.correlation_id,
+        getattr(request.state, "correlation_id", "-"),
     )
     return response
+
+@app.on_event("startup")
+async def _startup():
+    scheduler_service.start(app)
+
+@app.on_event("shutdown")
+async def _shutdown():
+    scheduler_service.shutdown()
 
 # Health
 @app.get("/health", tags=["health"])

@@ -15,6 +15,10 @@ class Settings(BaseModel):
     access_token_minutes: int = int(os.getenv("ACCESS_TOKEN_MINUTES", "30"))
     refresh_token_days: int = int(os.getenv("REFRESH_TOKEN_DAYS", "14"))
 
+    # Exports
+    export_dir: str = os.getenv("EXPORT_DIR", "server/exports")
+    sheets_webhook: str = os.getenv("SHEETS_WEBHOOK", "")
+
     @field_validator("cors_allow_origins", mode="before")
     @classmethod
     def parse_cors(cls, v):
