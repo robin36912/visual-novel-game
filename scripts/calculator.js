@@ -190,7 +190,31 @@
     }
   });
   resetBtn.addEventListener("click", reset);
-  pdfBtn && pdfBtn.addEventListener("click", downloadPDF);
+  // Gate WhatsApp click behind lead modal
+  waBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const href = waBtn.href;
+    if (window.LeadGate && typeof window.LeadGate.open === "function") {
+      window.LeadGate.open({
+        action: "whatsapp",
+        proceed: () => window.open(href, "_blank", "noopener"),
+      });
+    } else {
+      window.open(href, "_blank", "noopener");
+    }
+  });
+  // Gate PDF behind lead modal
+  pdfBtn && pdfBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (window.LeadGate && typeof window.LeadGate.open === "function") {
+      window.LeadGate.open({
+        action: "pdf",
+        proceed: () => downloadPDF(),
+      });
+    } else {
+      downloadPDF();
+    }
+  });
 
   // Initial
   compute();

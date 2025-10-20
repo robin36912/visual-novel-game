@@ -211,6 +211,48 @@
     </div>
   </div>
 
+  <!-- Lead Capture Modal -->
+  <div id="lead-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="mb-0">Get your estimate</h3>
+        <button id="lead-close" class="btn link">Close</button>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;">
+        <label><span>Name</span><input id="lead-name" type="text" placeholder="Your name"/></label>
+        <label><span>Email</span><input id="lead-email" type="email" placeholder="name@email.com"/></label>
+        <label><span>Phone (WhatsApp)</span><input id="lead-phone" type="tel" placeholder="+91..."/></label>
+        <label>
+          <span>State</span>
+          <select id="lead-state">
+            <option value="MH">Maharashtra</option><option value="DL">Delhi</option>
+            <option value="KA">Karnataka</option><option value="TN">Tamil Nadu</option>
+            <option value="GJ">Gujarat</option><option value="WB">West Bengal</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </label>
+        <label style="grid-column:1/-1;">
+          <span>Interested service</span>
+          <select id="lead-service">
+            <option value="pricing">Monthly compliance plan</option>
+            <option value="gst">GST registration/filing</option>
+            <option value="itr">Income Tax return</option>
+            <option value="incorp">Company/LLP incorporation</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label style="grid-column:1/-1;display:flex;gap:8px;align-items:center;">
+          <input id="lead-consent" type="checkbox" />
+          <span class="text-small">I agree to be contacted on WhatsApp and email about my request.</span>
+        </label>
+      </div>
+      <div id="lead-error" class="text-small" style="color:#b91c1c;margin-top:6px;display:none;"></div>
+      <div class="modal-actions mt-10">
+        <button id="lead-submit" class="btn primary">Continue</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Chatbot Widget -->
   <div id="chat-widget" class="chat-widget">
     <div class="chat-head">
@@ -229,5 +271,6 @@
   <script src="scripts/gst_calculator.js"></script>
   <script src="scripts/referral.js"></script>
   <script src="scripts/chatbot.js"></script>
+  <script src="scripts/leads.js"></script>
 </body>
 </html>
