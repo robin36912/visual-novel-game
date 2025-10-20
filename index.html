@@ -12,17 +12,49 @@
   <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-  <!-- Top nav with gradient branding and language toggle -->
+  <!-- Top nav with gradient branding, language toggle, and avatar menu -->
   <nav class="nav">
-    <div class="nav-inner">
+    <div class="nav-inner" style="position:relative;">
       <div class="brand">Liquetax Client Tools</div>
-      <div class="lang">
-        <a href="#" aria-label="Switch to English">English</a>
-        <span>•</span>
-        <a href="#" aria-label="Switch to Hindi">हिंदी</a>
+      <div class="nav-actions">
+        <div class="lang">
+          <a href="#" aria-label="Switch to English">English</a>
+          <span>•</span>
+          <a href="#" aria-label="Switch to Hindi">हिंदी</a>
+        </div>
+        <button id="avatar-btn" class="avatar-btn" aria-haspopup="true" aria-expanded="false" title="Account">👤</button>
+      </div>
+      <div id="avatar-menu" class="menu-dropdown" role="menu" aria-hidden="true">
+        <a href="portal.html" role="menuitem">Profile</a>
+        <a href="portal.html" role="menuitem">Invoices</a>
+        <a href="#support" role="menuitem">Support</a>
+        <button id="logout-btn" role="menuitem">Logout</button>
       </div>
     </div>
   </nav>
+
+  <!-- Hero banner with animated wave -->
+  <section class="hero" aria-label="Liquetax overview">
+    <div class="hero-inner">
+      <h1>India’s Trusted CA, CS & Legal Portal</h1>
+      <p>Track deadlines, upload documents, pay invoices, and get reminders on WhatsApp — all in one place.</p>
+      <div class="hero-cta">
+        <a href="#pricing-wizard" class="btn primary">Get your estimate</a>
+        <a href="portal.html" class="btn secondary">Open Client Portal</a>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="waveGrad" x1="0" x2="1">
+            <stop offset="0%" stop-color="#1E88E5" stop-opacity="0.35"></stop>
+            <stop offset="100%" stop-color="#43A047" stop-opacity="0.35"></stop>
+          </linearGradient>
+        </defs>
+        <path class="wave-shape" d="M0,40 C240,80 480,0 720,40 C960,80 1200,20 1440,60 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </section>
 
   <!-- Top utility bar -->
   <div class="container flex justify-between items-center gap-10">
@@ -274,6 +306,32 @@
   <script>
     // Point lead submissions to local FastAPI scaffold by default (override in production)
     window.LEADS_WEBHOOK = window.LEADS_WEBHOOK || "http://localhost:8000/api/v1/leads";
+
+    // Avatar dropdown
+    (function(){
+      const btn = document.getElementById('avatar-btn');
+      const menu = document.getElementById('avatar-menu');
+      if (!btn || !menu) return;
+      function open() {
+        menu.style.display = 'block';
+        btn.setAttribute('aria-expanded','true');
+      }
+      function close() {
+        menu.style.display = 'none';
+        btn.setAttribute('aria-expanded','false');
+      }
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const visible = menu.style.display === 'block';
+        visible ? close() : open();
+      });
+      document.addEventListener('click', (e) => {
+        if (menu.style.display === 'block' && !menu.contains(e.target) && e.target !== btn) close();
+      });
+      // Optional logout (client-only placeholder)
+      const logout = document.getElementById('logout-btn');
+      logout && logout.addEventListener('click', () => { close(); alert('Logged out (demo)'); });
+    })();
   </script>
   <script src="scripts/leads.js"></script>
 </body>
