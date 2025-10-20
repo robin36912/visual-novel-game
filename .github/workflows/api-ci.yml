@@ -1,0 +1,62 @@
+name: API CI
+
+on:
+  push:
+    paths:
+      - "server/**"
+      - ".github/workflows/api-ci.yml"
+  pull_request:
+    paths:
+      - "server/**"
+      - ".github/workflows/api-ci.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: liquetax
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r server/requirements.txt
+
+      - name: Alembic upgrade
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/liquetax
+        run: |
+          alembic upgrade head
+
+      - name: Run API smoke test
+        env:
+          DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/liquetax
+        run: |
+          nohup uvicorn app.main:app --app-dir server --host 0.0.0.0 --port 8000 &
+          sleep 3
+          curl -sSf http://localhost:8000/health | jq .
+          curl -sSf http://localhost:8000/api/v1/health | jq .
+          # create a lead
+          curl -sSf -X POST http://localhost:8000/api/v1/leads \
+            -H "Content-Type: application/json" \
+            -d '{"name":"CI Test","email":"ci@example.com","phone":"+910000000000","state":"MH","service":"pricing","consent":true}'

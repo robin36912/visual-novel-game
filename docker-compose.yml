@@ -1,0 +1,59 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    container_name: liquetax_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: liquetax
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./server
+    container_name: liquetax_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/liquetax
+      CORS_ALLOW_ORIGINS: http://localhost:8080,http://localhost:8000
+      JWT_SECRET: change-me
+      EXPORT_DIR: /app/exports
+      SHEETS_WEBHOOK:
+      RAZORPAY_KEY_ID:
+      RAZORPAY_KEY_SECRET:
+      RAZORPAY_WEBHOOK_SECRET:
+    ports:
+      - "8000:8000"
+    volumes:
+      - api_exports:/app/exports
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  web:
+    image: nginx:alpine
+    container_name: liquetax_web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./portal.html:/usr/share/nginx/html/portal.html:ro
+      - ./assets:/usr/share/nginx/html/assets:ro
+      - ./scripts:/usr/share/nginx/html/scripts:ro
+      - ./styles:/usr/share/nginx/html/styles:ro
+
+volumes:
+  db_data:
+  api_exports:
