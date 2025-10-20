@@ -15,6 +15,7 @@
   const copyBtn = el("pw-copy");
   const waBtn = el("pw-wa");
   const resetBtn = el("pw-reset");
+  const pdfBtn = el("pw-pdf");
 
   function parseTurnover() {
     const v = Number(turnoverEl.value || 0);
@@ -132,6 +133,46 @@
     waBtn.href = "#";
   }
 
+  function downloadPDF() {
+    const title = "Liquetax Estimate";
+    const amount = amtEl.textContent || "";
+    const details = breakdownEl.textContent || "";
+    const html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>${title}</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:#111; }
+  .wrap { max-width: 720px; margin: 24px auto; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  .amount { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+  pre { white-space: pre-wrap; background: #fafafa; border: 1px solid #eee; padding: 12px; border-radius: 8px; }
+  .muted { color: #666; font-size: 12px; margin-top: 6px; }
+  @media print {
+    a { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>${title}</h1>
+    <div class="amount">${amount}</div>
+    <pre>${details.replace(/[<>]/g, (m) => ({ "<": "&lt;", ">": "&gt;" }[m]))}</pre>
+    <div class="muted">This is an indicative estimate; final pricing may vary after CA review.</div>
+  </div>
+  <script>window.addEventListener('load', () => window.print());</script>
+</body>
+</html>
+    `.trim();
+
+    const w = window.open("", "_blank", "noopener");
+    if (!w) return alert("Please allow popups to download PDF.");
+    w.document.write(html);
+    w.document.close();
+  }
+
   // Events
   [turnoverEl, stateEl, btypeEl, svc.gst, svc.it, svc.books, svc.payroll].forEach((n) => {
     n && n.addEventListener("input", compute);
@@ -149,6 +190,7 @@
     }
   });
   resetBtn.addEventListener("click", reset);
+  pdfBtn && pdfBtn.addEventListener("click", downloadPDF);
 
   // Initial
   compute();
