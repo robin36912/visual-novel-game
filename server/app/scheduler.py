@@ -5,6 +5,8 @@ from sqlalchemy.orm import Session
 
 from .deps import get_db
 from .exporters import export_leads_csv, export_leads_to_sheets
+from .backups import backup_database
+from .core.config import get_settings
 
 log = logging.getLogger(__name__)
 
@@ -19,9 +21,11 @@ class SchedulerService:
             return
         # Nightly at 02:00 UTC (configure as needed)
         self.scheduler.add_job(self.run_nightly, CronTrigger(hour=2, minute=0), args=[app], id="nightly_export", replace_existing=True)
+        # Backups at 03:00 UTC if enabled
+        self.scheduler.add_job(self.run_backup, CronTrigger(hour=3, minute=0), id="db_backup", replace_existing=True)
         self.scheduler.start()
         self.started = True
-        log.info("Scheduler started with nightly export at 02:00 UTC")
+        log.info("Scheduler started with nightly export at 02:00 UTC and backups at 03:00 UTC")
 
     def shutdown(self):
         if self.started:
@@ -48,6 +52,14 @@ class SchedulerService:
                     pass
         except Exception as e:
             log.exception("Nightly export failed: %s", e)
+
+    def run_backup(self):
+        try:
+            if not get_settings().backup_enabled:
+                return
+            backup_database()
+        except Exception as e:
+            log.exception("Backup job failed: %s", e)
 
 
 scheduler_service = SchedulerService()

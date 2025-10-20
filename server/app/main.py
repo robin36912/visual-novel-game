@@ -12,6 +12,18 @@ from .scheduler import scheduler_service
 
 settings: Settings = get_settings()
 
+# Sentry (optional)
+try:
+    if settings.sentry_dsn:
+        import sentry_sdk
+        from sentry_sdk.integrations.asgi import SentryAsgiMiddleware
+        from sentry_sdk.integrations.logging import LoggingIntegration
+
+        sentry_logging = LoggingIntegration(level=logging.INFO, event_level=logging.ERROR)
+        sentry_sdk.init(dsn=settings.sentry_dsn, environment=settings.environment, integrations=[sentry_logging])
+except Exception as e:
+    logging.getLogger(__name__).warning("Sentry init failed: %s", e)
+
 app = FastAPI(
     title="Liquetax API",
     version="1.0.0",

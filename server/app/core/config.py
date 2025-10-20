@@ -24,6 +24,12 @@ class Settings(BaseModel):
     razorpay_key_secret: str = os.getenv("RAZORPAY_KEY_SECRET", "")
     razorpay_webhook_secret: str = os.getenv("RAZORPAY_WEBHOOK_SECRET", "")
 
+    # Sentry
+    sentry_dsn: str = os.getenv("SENTRY_DSN", "")
+
+    # Backups
+    backup_enabled: bool = os.getenv("BACKUP_ENABLED", "0") == "1"
+
     @field_validator("cors_allow_origins", mode="before")
     @classmethod
     def parse_cors(cls, v):
