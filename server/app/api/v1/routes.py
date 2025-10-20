@@ -10,11 +10,13 @@ from .schemas import LeadCreate, Lead
 from app.deps import get_db
 from app.models import Lead as LeadModel, Tenant
 from .auth import router as auth_router
+from .invoices import router as invoices_router
 
 api_router = APIRouter()
 
-# Mount auth sub-router
+# Mount sub-routers
 api_router.include_router(auth_router)
+api_router.include_router(invoices_router)
 
 
 @api_router.get("/health", tags=["health"])

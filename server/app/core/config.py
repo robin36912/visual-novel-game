@@ -19,6 +19,11 @@ class Settings(BaseModel):
     export_dir: str = os.getenv("EXPORT_DIR", "server/exports")
     sheets_webhook: str = os.getenv("SHEETS_WEBHOOK", "")
 
+    # Razorpay
+    razorpay_key_id: str = os.getenv("RAZORPAY_KEY_ID", "")
+    razorpay_key_secret: str = os.getenv("RAZORPAY_KEY_SECRET", "")
+    razorpay_webhook_secret: str = os.getenv("RAZORPAY_WEBHOOK_SECRET", "")
+
     @field_validator("cors_allow_origins", mode="before")
     @classmethod
     def parse_cors(cls, v):
