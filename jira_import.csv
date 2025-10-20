@@ -1,0 +1,24 @@
+Issue Type,Summary,Description,Acceptance Criteria,Story Points,Priority,Components,Labels
+Epic,EPIC A - Lead Capture & CRM Sync,"Convert all high-intent actions into leads; nightly CRM export.","Lead modal before downloads; POST /leads; WA/Email ack; nightly export.",,Highest,Leads,phase-p0
+Story,Gate all downloads with Lead Modal,"Show blocking modal on any PDF/print/download trigger.","Required fields (name,email,phone,state,service,consent); mobile; errors; download continues in ≤2s.",5,High,Frontend;Leads,phase-p0
+Story,POST to /leads & nightly export,"Persist leads; daily CSV/Sheet append.","Valid JSON saved with timestamp & path; idempotency; failed exports alert Ops.",5,High,Backend;Leads,phase-p0
+Story,UTM attribution & dashboard tile,"Capture UTM and display Lead/day by state/service.","UTM stored; metrics visible to admin; timezone IST.",3,Medium,Analytics;Leads,phase-p0
+Epic,EPIC B - Auth & Profile,"OTP login, sessions, RBAC.","JWT/refresh; Client/CA/Admin; device logout; PII masked in logs.",,Highest,Auth,phase-p0
+Story,Email OTP Login,"Register/login with OTP.","OTP expiry 5m; 5 attempts; lockout & audit; tokens issued.",5,High,Auth,phase-p0
+Story,Sessions & RBAC,"Access control and refresh tokens.","Protected routes by role; httpOnly refresh; logout all devices.",5,High,Auth,phase-p0
+Epic,EPIC C - Document Vault,"Secure upload/download with audit trail.","Presign; complete; list; preview; audit events.",,High,Documents,phase-p0
+Story,Presigned upload & complete callback,"Direct storage upload then finalize.","File type/size validation; signed URL expiry; checksum stored.",5,High,Documents,phase-p0
+Story,List/Download/Preview,"Owner-only access to files.","Signed download; basic PDF/image preview; 403 on cross-tenant.",5,High,Documents,phase-p0
+Epic,EPIC D - Payments & Invoices,"Create invoices, take payments, send receipts.","Razorpay order; webhook idempotent; receipt on success.",,High,Payments,phase-p1
+Story,Create invoice & Razorpay order,"Init payment from invoice.","Tax breakdown persisted; checkout opens reliably.",5,High,Payments,phase-p1
+Story,Webhook & receipts,"Handle payment confirmation.","Signature verified; status=paid; WA/Email receipt.",5,High,Payments,phase-p1
+Epic,EPIC E - Compliance & Reminders,"Due dates + scheduled reminders.","Templates; T-7/T-3/T-1; stop on completion.",,Medium,Compliance,phase-p1
+Story,Calendar with India templates,"Preload GST/ROC/ITR schedules.","Client can edit/override; IST date rules.",5,Medium,Compliance,phase-p1
+Story,Reminder engine (WA/Email),"Job scheduler + delivery.","Jobs persist; retry with backoff; cancel on filed.",5,Medium,Compliance,phase-p1
+Epic,EPIC I - Premium UI Shell,"Top nav + hero wave + tokens everywhere.","AA contrast; SSR; responsive.",,High,Frontend,phase-p0
+Story,Top nav avatar menu,"Profile | Invoices | Support | Logout.","Keyboard nav; focus order; mobile menu.",3,Medium,Frontend,phase-p0
+Story,Hero with animated wave,"Premium Indian SaaS aesthetic.","≤2s render on 4G; text legible; CTA visible.",2,Medium,Frontend,phase-p0
+Epic,EPIC J - Analytics, Observability, Security,"GA4/Sentry/Sec baseline.","Event catalog; correlation IDs; OWASP checks.",,High,Platform,phase-p0
+Story,GA4 + event catalog,"Implement events per spec.","All key events visible in DebugView; no PII leakage.",2,Medium,Analytics,phase-p0
+Story,Sentry + request IDs,"Error grouping + trace IDs.","Correlation IDs on logs; alerts wired.",2,Medium,Platform,phase-p0
+Story,Security baseline,"Headers/limits/scans.","CSP, rate limits; dep scan clean; pen-test checklist passed.",5,High,Platform,phase-p0
