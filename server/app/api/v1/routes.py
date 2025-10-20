@@ -9,8 +9,12 @@ from sqlalchemy.orm import Session
 from .schemas import LeadCreate, Lead
 from app.deps import get_db
 from app.models import Lead as LeadModel, Tenant
+from .auth import router as auth_router
 
 api_router = APIRouter()
+
+# Mount auth sub-router
+api_router.include_router(auth_router)
 
 
 @api_router.get("/health", tags=["health"])

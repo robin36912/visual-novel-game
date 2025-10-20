@@ -10,6 +10,11 @@ class Settings(BaseModel):
     environment: str = os.getenv("ENV", "development")
     database_url: str = os.getenv("DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/liquetax")
 
+    jwt_secret: str = os.getenv("JWT_SECRET", "dev-secret-change-me")
+    jwt_algorithm: str = os.getenv("JWT_ALG", "HS256")
+    access_token_minutes: int = int(os.getenv("ACCESS_TOKEN_MINUTES", "30"))
+    refresh_token_days: int = int(os.getenv("REFRESH_TOKEN_DAYS", "14"))
+
     @field_validator("cors_allow_origins", mode="before")
     @classmethod
     def parse_cors(cls, v):
