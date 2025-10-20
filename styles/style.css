@@ -7,6 +7,9 @@
   --panel: rgba(255, 255, 255, 0.8);
   --panel-solid: #ffffff;
   --accent: #b45309;     /* amber-700 */
+  --border: #e5e7eb;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-strong: 0 6px 24px rgba(0,0,0,0.15);
 }
 
 * { box-sizing: border-box; }
@@ -19,7 +22,8 @@ body {
   user-select: none;
 }
 
-button {
+/* Buttons */
+button, .btn, a.btn {
   font: inherit;
   color: var(--fg);
   background: var(--primary);
@@ -28,15 +32,120 @@ button {
   border-radius: 8px;
   cursor: pointer;
   transition: transform 120ms ease, filter 120ms ease, background 120ms ease;
+  text-decoration: none;
+  display: inline-block;
 }
-button:hover { filter: brightness(1.05); transform: translateY(-1px); }
-button:active { transform: translateY(0); }
-button.primary { background: var(--primary); }
-button.secondary { background: var(--primary-2); }
-button.link { background: transparent; color: var(--muted); text-decoration: underline; padding: 8px 10px; }
-button.small { padding: 6px 10px; font-size: 0.9rem; }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:hover, .btn:hover, a.btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+button:active, .btn:active, a.btn:active { transform: translateY(0); }
+button.primary, .btn.primary { background: var(--primary); color: #111; }
+button.secondary, .btn.secondary, a.btn.secondary { background: var(--panel-solid); border: 1px solid var(--border); color: #111; }
+button.link, .btn.link { background: transparent; color: var(--muted); text-decoration: underline; padding: 8px 10px; }
+button.small, .btn.small { padding: 6px 10px; font-size: 0.9rem; }
+button:disabled, .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+/* Inputs */
+input[type="text"], input[type="number"], input[type="file"], input[type="tel"], input[type="email"], select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--fg);
+  font: inherit;
+}
+label > span, legend {
+  display: block;
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+/* Layout utilities */
+.container { max-width: 960px; margin: 10px auto 0; padding: 6px 12px; }
+.container-lg { max-width: 980px; margin: 16px auto; padding: 0 12px; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-8 { gap: 8px; }
+.gap-10 { gap: 10px; }
+.gap-12 { gap: 12px; }
+.mt-6 { margin-top: 6px; }
+.mt-8 { margin-top: 8px; }
+.mt-10 { margin-top: 10px; }
+.mt-12 { margin-top: 12px; }
+.mt-14 { margin-top: 14px; }
+.mb-0 { margin-bottom: 0; }
+.text-muted { color: #555; }
+.text-small { font-size: 12px; }
+
+/* Cards/Sections */
+.section {
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+.toolbar { font-weight: 600; color: #111; }
+
+/* Grid */
+.grid { display: grid; gap: 12px; }
+.grid-auto { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* Fieldset and actions */
+.fieldset {
+  margin: 16px 0 0;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+.fieldset legend { padding: 0 6px; font-size: 12px; color: #333; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Chat widget */
+.chat-widget {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  width: 320px;
+  max-width: 90vw;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-strong);
+  display: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+.chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+.chat-body {
+  height: 320px;
+  overflow: auto;
+  padding: 10px;
+  background: #fafafa;
+}
+.chat-input {
+  padding: 8px;
+  border-top: 1px solid #eee;
+  display: flex;
+  gap: 8px;
+}
+
+/* Existing VN styles */
 .screen {
   position: absolute;
   inset: 0;

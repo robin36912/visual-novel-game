@@ -12,33 +12,33 @@
 </head>
 <body>
   <!-- Top utility bar -->
-  <div style="max-width:960px;margin:10px auto 0;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-    <div style="font-weight:600;color:#111;">Liquetax Tools</div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a href="portal.html" class="secondary" style="padding:8px 12px;border:1px solid #ddd;border-radius:8px;text-decoration:none;color:#111;background:#fff;">Client Portal</a>
-      <button id="chat-open" class="primary" style="padding:8px 12px;border-radius:8px;border:none;background:#111;color:#fff;cursor:pointer;">Ask a CA</button>
+  <div class="container flex justify-between items-center gap-10">
+    <div class="toolbar">Liquetax Tools</div>
+    <div class="flex gap-10 flex-wrap">
+      <a href="portal.html" class="btn secondary">Client Portal</a>
+      <button id="chat-open" class="btn primary">Ask a CA</button>
     </div>
   </div>
 
   <!-- Interactive Pricing Wizard (Liquetax demo component) -->
-  <section id="pricing-wizard" aria-labelledby="pw-title" style="max-width:960px;margin:14px auto;padding:16px 20px;border:1px solid rgba(0,0,0,0.08);border-radius:12px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+  <section id="pricing-wizard" aria-labelledby="pw-title" class="section container mt-14">
+    <div class="flex justify-between items-center gap-12 flex-wrap">
       <div>
-        <h2 id="pw-title" style="margin:0;font-size:20px;line-height:1.3;">Estimate your monthly compliance plan</h2>
-        <p style="margin:6px 0 0;color:#555;font-size:14px;">Quick calculator for MSMEs and startups. No signup required.</p>
+        <h2 id="pw-title" class="mb-0" style="font-size:20px;line-height:1.3;">Estimate your monthly compliance plan</h2>
+        <p class="mt-6 text-muted" style="font-size:14px;">Quick calculator for MSMEs and startups. No signup required.</p>
       </div>
-      <button id="pw-reset" class="small" style="border:none;background:#f5f5f7;padding:8px 12px;border-radius:8px;cursor:pointer;">Reset</button>
+      <button id="pw-reset" class="btn small secondary">Reset</button>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px;">
-      <label style="display:block;">
-        <span style="display:block;font-size:12px;color:#333;margin-bottom:6px;">Annual Turnover (₹)</span>
-        <input id="pw-turnover" type="number" min="0" step="10000" placeholder="e.g., 2500000" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;"/>
+    <div class="grid grid-auto mt-14">
+      <label>
+        <span>Annual Turnover (₹)</span>
+        <input id="pw-turnover" type="number" min="0" step="10000" placeholder="e.g., 2500000"/>
       </label>
 
-      <label style="display:block;">
-        <span style="display:block;font-size:12px;color:#333;margin-bottom:6px;">State</span>
-        <select id="pw-state" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;">
+      <label>
+        <span>State</span>
+        <select id="pw-state">
           <option value="MH">Maharashtra</option>
           <option value="DL">Delhi</option>
           <option value="KA">Karnataka</option>
@@ -49,9 +49,9 @@
         </select>
       </label>
 
-      <label style="display:block;">
-        <span style="display:block;font-size:12px;color:#333;margin-bottom:6px;">Business Type</span>
-        <select id="pw-btype" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;">
+      <label>
+        <span>Business Type</span>
+        <select id="pw-btype">
           <option value="prop">Proprietorship</option>
           <option value="partnership">Partnership</option>
           <option value="llp">LLP</option>
@@ -60,79 +60,79 @@
       </label>
     </div>
 
-    <fieldset style="margin:16px 0 0;padding:12px;border:1px dashed #e5e7eb;border-radius:10px;">
-      <legend style="padding:0 6px;font-size:12px;color:#333;">Services needed</legend>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <label style="display:flex;gap:8px;align-items:center;">
+    <fieldset class="fieldset">
+      <legend>Services needed</legend>
+      <div class="flex gap-12 flex-wrap">
+        <label class="flex gap-8 items-center">
           <input type="checkbox" id="svc-gst" checked/>
           <span>GST monthly filing</span>
         </label>
-        <label style="display:flex;gap:8px;align-items:center;">
+        <label class="flex gap-8 items-center">
           <input type="checkbox" id="svc-it" checked/>
           <span>Income Tax return</span>
         </label>
-        <label style="display:flex;gap:8px;align-items:center;">
+        <label class="flex gap-8 items-center">
           <input type="checkbox" id="svc-books"/>
           <span>Bookkeeping</span>
         </label>
-        <label style="display:flex;gap:8px;align-items:center;">
+        <label class="flex gap-8 items-center">
           <input type="checkbox" id="svc-payroll"/>
           <span>Payroll (upto 10 emp.)</span>
         </label>
       </div>
     </fieldset>
 
-    <div id="pw-result" style="margin-top:14px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;background:#fafafa;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div id="pw-result" class="card mt-14">
+      <div class="flex justify-between items-center gap-10 flex-wrap">
         <div>
-          <div style="font-size:13px;color:#666;">Estimated monthly plan</div>
+          <div class="text-small" style="color:#666;">Estimated monthly plan</div>
           <div id="pw-amount" style="font-size:24px;font-weight:700;">—</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="pw-copy" class="primary" style="padding:10px 14px;border-radius:8px;border:none;background:#111;color:#fff;cursor:pointer;">Copy estimate</button>
-          <a id="pw-wa" class="secondary" href="#" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#111;text-decoration:none;">WhatsApp us</a>
-          <button id="pw-pdf" class="secondary" style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#111;cursor:pointer;">Download PDF</button>
+        <div class="actions">
+          <button id="pw-copy" class="btn primary">Copy estimate</button>
+          <a id="pw-wa" class="btn secondary" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+          <button id="pw-pdf" class="btn secondary">Download PDF</button>
         </div>
       </div>
-      <div id="pw-breakdown" style="margin-top:8px;color:#444;font-size:13px;white-space:pre-line;">Fill inputs to see a detailed breakdown.</div>
-      <div style="margin-top:6px;color:#888;font-size:12px;">Disclaimer: This is an indicative estimate for planning. Actual pricing may vary after a CA review.</div>
+      <div id="pw-breakdown" class="mt-8" style="color:#444;font-size:13px;white-space:pre-line;">Fill inputs to see a detailed breakdown.</div>
+      <div class="mt-6 text-small" style="color:#888;">Disclaimer: This is an indicative estimate for planning. Actual pricing may vary after a CA review.</div>
     </div>
   </section>
 
   <!-- GST Scheme Comparator -->
-  <section id="gst-calc" aria-labelledby="gst-title" style="max-width:960px;margin:14px auto;padding:16px 20px;border:1px solid rgba(0,0,0,0.08);border-radius:12px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-    <h2 id="gst-title" style="margin:0 0 10px;font-size:18px;">GST scheme comparison</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-      <label><span style="display:block;font-size:12px;color:#333;margin-bottom:6px;">Annual Turnover (₹)</span><input id="gst-turnover" type="number" min="0" step="10000" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;"/></label>
-      <label><span style="display:block;font-size:12px;color:#333;margin-bottom:6px;">Intra-state only?</span>
-        <select id="gst-intra" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;">
+  <section id="gst-calc" aria-labelledby="gst-title" class="section container mt-14">
+    <h2 id="gst-title" class="mb-0" style="font-size:18px;">GST scheme comparison</h2>
+    <div class="grid grid-auto mt-12">
+      <label><span>Annual Turnover (₹)</span><input id="gst-turnover" type="number" min="0" step="10000"/></label>
+      <label><span>Intra-state only?</span>
+        <select id="gst-intra">
           <option value="yes">Yes</option><option value="no">No</option>
         </select>
       </label>
     </div>
-    <div id="gst-result" style="margin-top:12px;color:#333;font-size:14px;">Enter values to compare Composition vs Regular schemes.</div>
-    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-      <button id="gst-copy" class="primary" style="padding:8px 12px;border:none;border-radius:8px;background:#111;color:#fff;cursor:pointer;">Copy comparison</button>
-      <a id="gst-wa" class="secondary" href="#" target="_blank" rel="noopener" style="padding:8px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#111;text-decoration:none;">WhatsApp this</a>
+    <div id="gst-result" class="mt-12" style="color:#333;font-size:14px;">Enter values to compare Composition vs Regular schemes.</div>
+    <div class="actions mt-10">
+      <button id="gst-copy" class="btn primary small">Copy comparison</button>
+      <a id="gst-wa" class="btn secondary small" href="#" target="_blank" rel="noopener">WhatsApp this</a>
     </div>
-    <div style="margin-top:6px;color:#888;font-size:12px;">Indicative only. Seek a CA review for final selection.</div>
+    <div class="mt-6 text-small" style="color:#888;">Indicative only. Seek a CA review for final selection.</div>
   </section>
 
   <!-- Referral Program -->
-  <section id="referral" aria-labelledby="ref-title" style="max-width:960px;margin:14px auto;padding:16px 20px;border:1px solid rgba(0,0,0,0.08);border-radius:12px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+  <section id="referral" aria-labelledby="ref-title" class="section container mt-14">
+    <div class="flex justify-between items-center gap-12 flex-wrap">
       <div>
-        <h2 id="ref-title" style="margin:0 0 4px;font-size:18px;">Invite a friend and earn credits</h2>
-        <p style="margin:0;color:#555;font-size:13px;">Share your unique link. When they sign up, both of you get credits.</p>
-        <div id="ref-ack" style="color:#2f855a;font-size:12px;margin-top:6px;"></div>
+        <h2 id="ref-title" class="mb-0" style="font-size:18px;">Invite a friend and earn credits</h2>
+        <p class="mt-6" style="color:#555;font-size:13px;">Share your unique link. When they sign up, both of you get credits.</p>
+        <div id="ref-ack" class="mt-6 text-small" style="color:#2f855a;"></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="ref-generate" class="primary" style="padding:8px 12px;border:none;border-radius:8px;background:#111;color:#fff;cursor:pointer;">Generate my link</button>
-        <button id="ref-copy" class="secondary" style="padding:8px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#111;cursor:pointer;">Copy link</button>
-        <a id="ref-wa" class="secondary" href="#" target="_blank" rel="noopener" style="padding:8px 12px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#111;text-decoration:none;">Share on WhatsApp</a>
+      <div class="actions">
+        <button id="ref-generate" class="btn primary">Generate my link</button>
+        <button id="ref-copy" class="btn secondary">Copy link</button>
+        <a id="ref-wa" class="btn secondary" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
       </div>
     </div>
-    <div id="ref-link" style="margin-top:8px;font-size:13px;color:#333;word-break:break-all;"></div>
+    <div id="ref-link" class="mt-8" style="font-size:13px;color:#333;word-break:break-all;"></div>
   </section>
 
   <div id="app">
@@ -199,15 +199,15 @@
   </div>
 
   <!-- Chatbot Widget -->
-  <div id="chat-widget" style="position:fixed;bottom:18px;right:18px;width:320px;max-width:90vw;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,0.15);display:none;overflow:hidden;z-index:9999;">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;">
+  <div id="chat-widget" class="chat-widget">
+    <div class="chat-head">
       <div style="font-weight:600;">Liquetax CA Assistant</div>
-      <button id="chat-close" class="link" style="border:none;background:transparent;cursor:pointer;">Close</button>
+      <button id="chat-close" class="btn link">Close</button>
     </div>
-    <div id="chat-body" style="height:320px;overflow:auto;padding:10px;background:#fafafa;"></div>
-    <div style="padding:8px;border-top:1px solid #eee;display:flex;gap:8px;">
-      <input id="chat-input" placeholder="Ask about GST, incorporation, filings..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;"/>
-      <button id="chat-send" class="primary" style="padding:10px 12px;border:none;background:#111;color:#fff;border-radius:8px;cursor:pointer;">Send</button>
+    <div id="chat-body" class="chat-body"></div>
+    <div class="chat-input">
+      <input id="chat-input" placeholder="Ask about GST, incorporation, filings..."/>
+      <button id="chat-send" class="btn primary">Send</button>
     </div>
   </div>
 

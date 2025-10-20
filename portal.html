@@ -7,51 +7,51 @@
   <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-  <div style="max-width:980px;margin:16px auto;padding:0 12px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-      <h1 style="margin:0;font-size:20px;">Liquetax Client Portal</h1>
-      <a href="index.html" style="text-decoration:none;color:#111;">← Back</a>
+  <div class="container-lg">
+    <div class="flex justify-between items-center gap-10">
+      <h1 class="mb-0" style="font-size:20px;">Liquetax Client Portal</h1>
+      <a href="index.html" class="btn link">← Back</a>
     </div>
 
-    <div id="auth-card" style="margin-top:12px;border:1px solid #e5e7eb;border-radius:12px;padding:14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-      <h2 style="margin:0 0 8px;font-size:16px;">Login</h2>
-      <div style="display:grid;grid-template-columns:1fr;gap:8px;max-width:360px;">
-        <input id="p-phone" placeholder="Phone (WhatsApp)" style="padding:10px;border:1px solid #ddd;border-radius:8px;"/>
-        <div style="display:flex;gap:8px;">
-          <button id="p-send-otp" class="primary" style="padding:10px 12px;border:none;background:#111;color:#fff;border-radius:8px;cursor:pointer;">Send OTP</button>
-          <input id="p-otp" placeholder="Enter OTP" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:8px;"/>
-          <button id="p-verify" class="secondary" style="padding:10px 12px;border:1px solid #ddd;background:#fff;color:#111;border-radius:8px;cursor:pointer;">Verify</button>
+    <div id="auth-card" class="card mt-12">
+      <h2 class="mb-0" style="font-size:16px;margin-bottom:8px;">Login</h2>
+      <div class="grid" style="grid-template-columns:1fr;max-width:360px;">
+        <input id="p-phone" placeholder="Phone (WhatsApp)"/>
+        <div class="actions">
+          <button id="p-send-otp" class="btn primary">Send OTP</button>
+          <input id="p-otp" placeholder="Enter OTP" style="flex:1;"/>
+          <button id="p-verify" class="btn secondary">Verify</button>
         </div>
-        <div style="font-size:12px;color:#666;">Demo OTP is 123456</div>
+        <div class="text-small" style="color:#666;">Demo OTP is 123456</div>
       </div>
     </div>
 
-    <div id="portal" style="display:none;margin-top:12px;">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <section style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;">
-          <h3 style="margin:0 0 6px;font-size:15px;">Upcoming deadlines</h3>
+    <div id="portal" style="display:none;" class="mt-12">
+      <div class="grid" style="grid-template-columns:1fr 1fr;">
+        <section class="card">
+          <h3 class="mb-0" style="font-size:15px;margin-bottom:6px;">Upcoming deadlines</h3>
           <ul id="p-deadlines" style="margin:6px 0;padding-left:16px;"></ul>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="p-export-ics" class="secondary" style="padding:8px 10px;border:1px solid #ddd;background:#fff;color:#111;border-radius:8px;cursor:pointer;">Export ICS</button>
-            <a id="p-wa-remind" class="secondary" href="#" target="_blank" rel="noopener" style="padding:8px 10px;border:1px solid #ddd;background:#fff;color:#111;border-radius:8px;text-decoration:none;">WhatsApp reminders</a>
+          <div class="actions">
+            <button id="p-export-ics" class="btn secondary">Export ICS</button>
+            <a id="p-wa-remind" class="btn secondary" href="#" target="_blank" rel="noopener">WhatsApp reminders</a>
           </div>
         </section>
 
-        <section style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;">
-          <h3 style="margin:0 0 6px;font-size:15px;">Invoices</h3>
+        <section class="card">
+          <h3 class="mb-0" style="font-size:15px;margin-bottom:6px;">Invoices</h3>
           <ul id="p-invoices" style="margin:6px 0;padding-left:16px;"></ul>
         </section>
 
-        <section style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;">
-          <h3 style="margin:0 0 6px;font-size:15px;">Documents</h3>
+        <section class="card">
+          <h3 class="mb-0" style="font-size:15px;margin-bottom:6px;">Documents</h3>
           <input id="p-doc" type="file"/>
           <ul id="p-docs" style="margin:6px 0;padding-left:16px;"></ul>
         </section>
 
-        <section style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;">
-          <h3 style="margin:0 0 6px;font-size:15px;">Account</h3>
+        <section class="card">
+          <h3 class="mb-0" style="font-size:15px;margin-bottom:6px;">Account</h3>
           <div id="p-profile" style="font-size:14px;color:#333;"></div>
-          <button id="p-logout" class="secondary" style="margin-top:8px;padding:8px 10px;border:1px solid #ddd;background:#fff;color:#111;border-radius:8px;cursor:pointer;">Logout</button>
+          <button id="p-logout" class="btn secondary" style="margin-top:8px;">Logout</button>
         </section>
       </div>
     </div>
