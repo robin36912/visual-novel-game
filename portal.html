@@ -4,12 +4,24 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Liquetax Client Portal (Demo)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">Liquetax Client Portal — Powered by Chartered Accountants</div>
+      <div class="lang">
+        <a href="#" aria-label="Switch to English">English</a>
+        <span>•</span>
+        <a href="#" aria-label="Switch to Hindi">हिंदी</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container-lg">
     <div class="flex justify-between items-center gap-10">
-      <h1 class="mb-0" style="font-size:20px;">Liquetax Client Portal</h1>
+      <h1 class="mb-0" style="font-size:20px;">Welcome to Liquetax Client Portal</h1>
       <a href="index.html" class="btn link">← Back</a>
     </div>
 
@@ -29,7 +41,7 @@
     <div id="portal" style="display:none;" class="mt-12">
       <div class="grid" style="grid-template-columns:1fr 1fr;">
         <section class="card">
-          <h3 class="mb-0" style="font-size:15px;margin-bottom:6px;">Upcoming deadlines</h3>
+          <h3 class="card-title">Upcoming deadlines</h3>
           <ul id="p-deadlines" style="margin:6px 0;padding-left:16px;"></ul>
           <div class="actions">
             <button id="p-export-ics" class="btn secondary">Export ICS</button>
@@ -38,18 +50,18 @@
         </section>
 
         <section class="card">
-          <h3 class="mb-0" style="font-size:15px;margin-bottom:6px;">Invoices</h3>
+          <h3 class="card-title">Invoices</h3>
           <ul id="p-invoices" style="margin:6px 0;padding-left:16px;"></ul>
         </section>
 
         <section class="card">
-          <h3 class="mb-0" style="font-size:15px;margin-bottom:6px;">Documents</h3>
+          <h3 class="card-title">Documents</h3>
           <input id="p-doc" type="file"/>
           <ul id="p-docs" style="margin:6px 0;padding-left:16px;"></ul>
         </section>
 
         <section class="card">
-          <h3 class="mb-0" style="font-size:15px;margin-bottom:6px;">Account</h3>
+          <h3 class="card-title">Account</h3>
           <div id="p-profile" style="font-size:14px;color:#333;"></div>
           <button id="p-logout" class="btn secondary" style="margin-top:8px;">Logout</button>
         </section>
